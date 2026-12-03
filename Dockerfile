@@ -6,7 +6,7 @@ WORKDIR /usr/src/app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY server.py .
+COPY server.py tools_ops.py run.py ./
 RUN mkdir -p data
 
 EXPOSE 8025 8026
@@ -20,4 +20,4 @@ ENV PORTAINER_MCP_PORT=8025 \
 HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
   CMD python -c "import os,urllib.request;urllib.request.urlopen('http://127.0.0.1:%s/health' % os.environ.get('PORTAINER_MCP_PORT','8025'), timeout=3)" || exit 1
 
-CMD ["python", "server.py"]
+CMD ["python", "run.py"]
