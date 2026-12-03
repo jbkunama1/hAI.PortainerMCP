@@ -13,10 +13,15 @@ services:
       - "8025:8025"   # MCP (streamable HTTP)
       - "8026:8026"   # Admin-Webseite (Alias-Verwaltung)
 
-    # Alias-Datei (enthält API-Keys!) — bind-mount, beschreibbar,
-    # damit die Admin-Webseite neue Aliase speichern kann.
+    # Alias-Datei (enthält API-Keys!) liegt in einem benannten Volume und
+    # bleibt bei Image-Updates, Neustarts und Stack-Neuanlage erhalten.
+    # Backups (Export) landen in backups/ im selben Volume.
     volumes:
-      - ./data:/usr/src/app/data
+      - portainer_mcp_data:/usr/src/app/data
+      # Einmalige Migration aus einem alten ./data-Ordner: Zeile aktivieren,
+      # Stack aktualisieren, dann Tool portainer_alias_import(file="portainer_aliases.json")
+      # ausführen und die Zeile wieder entfernen.
+      # - ./data:/usr/src/app/import:ro
 
     environment:
       PORTAINER_MCP_PORT: "${PORTAINER_MCP_PORT:-8025}"
@@ -24,6 +29,11 @@ services:
       # Leer = Admin-Seite deaktiviert. Bitte einen starken Wert setzen!
       PORTAINER_ADMIN_PASSWORD: "${PORTAINER_ADMIN_PASSWORD:-CHANGE_ME_ADMIN}"
       PORTAINER_ALIASES_FILE: "/usr/src/app/data/portainer_aliases.json"
+      # true = selbstsignierte Portainer-Zertifikate akzeptieren (Standard: aus)
+      PORTAINER_INSECURE_TLS: "${PORTAINER_INSECURE_TLS:-false}"
+
+volumes:
+  portainer_mcp_data:
 
 networks:
   highfishNetwork:
