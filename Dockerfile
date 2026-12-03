@@ -6,7 +6,7 @@ WORKDIR /usr/src/app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY server.py tools_ops.py alias_backup.py run.py ./
+COPY server.py tools_ops.py alias_backup.py admin_extras.py run.py ./
 RUN mkdir -p data
 
 EXPOSE 8025 8026
