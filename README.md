@@ -69,8 +69,8 @@ Alle Treffer laufen über die Portainer-REST-API v2 mit `X-API-Key`-Header.
 |---|---|---|
 | `PORTAINER_MCP_PORT` | `8025` | MCP (streamable HTTP) |
 | `PORTAINER_ADMIN_PORT` | `8026` | Admin-Webseite |
-| `PORTAINER_ADMIN_PASSWORD` | `CHANGE_ME_ADMIN` | Passwort der Admin-Webseite (leer = deaktiviert) |
-| `PORTAINER_MCP_API_KEY` | *(leer)* | **Bearer-Token für MCP-Endpoint** (leer = keine Auth) |
+| `PORTAINER_ADMIN_PASSWORD` | *(Pflicht)* | Passwort der Admin-Webseite (leer oder `CHANGE_ME_ADMIN` = deaktiviert) |
+| `PORTAINER_MCP_API_KEY` | *(Pflicht)* | **Bearer-Token für MCP-Endpoint** (leer = Server startet nicht) |
 | `PORTAINER_ALIASES_FILE` | `/usr/src/app/data/portainer_aliases.json` | JSON mit Aliasen |
 
 5. Docker-Netzwerk (falls nicht vorhanden): `docker network create highfishNetwork`.

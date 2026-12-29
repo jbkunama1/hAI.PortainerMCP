@@ -26,8 +26,10 @@ services:
     environment:
       PORTAINER_MCP_PORT: "${PORTAINER_MCP_PORT:-8025}"
       PORTAINER_ADMIN_PORT: "${PORTAINER_ADMIN_PORT:-8026}"
-      # Leer = Admin-Seite deaktiviert. Bitte einen starken Wert setzen!
-      PORTAINER_ADMIN_PASSWORD: "${PORTAINER_ADMIN_PASSWORD:-CHANGE_ME_ADMIN}"
+      # Pflicht: Passwort der Admin-Seite (Portainer-Umgebungsvariable)
+      PORTAINER_ADMIN_PASSWORD: "${PORTAINER_ADMIN_PASSWORD:?PORTAINER_ADMIN_PASSWORD fehlt}"
+      # Pflicht: Bearer-Token fuer /mcp, z. B. openssl rand -hex 32
+      PORTAINER_MCP_API_KEY: "${PORTAINER_MCP_API_KEY:?PORTAINER_MCP_API_KEY fehlt}"
       PORTAINER_ALIASES_FILE: "/usr/src/app/data/portainer_aliases.json"
       # true = selbstsignierte Portainer-Zertifikate akzeptieren (Standard: aus)
       PORTAINER_INSECURE_TLS: "${PORTAINER_INSECURE_TLS:-false}"

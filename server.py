@@ -36,6 +36,8 @@ STACK_RE = re.compile(r'^[a-z0-9][a-z0-9_-]{0,62}$')
 MCP_PORT = int(os.getenv('PORTAINER_MCP_PORT', '8025'))
 ADMIN_PORT = int(os.getenv('PORTAINER_ADMIN_PORT', '8026'))
 ADMIN_PASSWORD = os.getenv('PORTAINER_ADMIN_PASSWORD', '').strip()
+if ADMIN_PASSWORD in ('CHANGE_ME_ADMIN', 'changeme'):
+    ADMIN_PASSWORD = ''  # Platzhalter gilt nicht als Passwort
 MCP_API_KEY = os.getenv('PORTAINER_MCP_API_KEY', '').strip()
 ALIASES_FILE = os.getenv('PORTAINER_ALIASES_FILE', 'data/portainer_aliases.json')
 
@@ -770,7 +772,7 @@ class BearerAuth:
             if scope.get('path') == '/health':
                 await self._reply(send, 200, b'{"ok": true}')
                 return
-            if MCP_API_KEY:
+            if True:  # immer pruefen; ohne Key startet der Server gar nicht
                 auth = ''
                 for k, v in scope.get('headers', []):
                     if k == b'authorization':
@@ -791,7 +793,8 @@ if __name__ == '__main__':
         write_aliases({})
         log.info('created empty alias file %s', ALIASES_FILE)
     if not MCP_API_KEY:
-        log.warning('PORTAINER_MCP_API_KEY is not set - the MCP endpoint is NOT protected!')
+        log.error('PORTAINER_MCP_API_KEY is not set - refusing to start an unprotected MCP endpoint.')
+        raise SystemExit(1)
     start_admin_server()
     log.info('MCP (streamable-http) on http://0.0.0.0:%s/mcp, health on /health', MCP_PORT)
     uvicorn.run(BearerAuth(mcp.streamable_http_app()), host='0.0.0.0', port=MCP_PORT, log_level='info')
